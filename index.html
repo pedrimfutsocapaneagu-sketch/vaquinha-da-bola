@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaquinha da Bola ⚽</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f7f3;
+  color: #173b29;
+}
+
+header {
+  background: linear-gradient(140deg,#064e2b,#079447);
+  color: white;
+  text-align: center;
+  padding: 45px 20px 65px;
+}
+
+.logo {
+  font-size: 65px;
+}
+
+header h1 {
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+header p {
+  color: #d9f5e1;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 480px;
+  margin: -30px auto 30px;
+  padding: 0 16px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 20px #0000000c;
+}
+
+.card h2 {
+  color: #087b42;
+  margin-bottom: 15px;
+  font-size: 21px;
+}
+
+.hero {
+  text-align: center;
+}
+
+.hero img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.valor {
+  font-size: 38px;
+  font-weight: bold;
+  color: #078b43;
+  margin: 12px 0;
+}
+
+.meta {
+  color: #777;
+  font-size: 14px;
+}
+
+.progress {
+  width: 100%;
+  height: 15px;
+  background: #e5eee7;
+  border-radius: 20px;
+  margin: 20px 0 10px;
+  overflow: hidden;
+}
+
+.barra {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg,#078b43,#d5dc27);
+  border-radius: 20px;
+  transition: width 1s;
+}
+
+.porcentagem {
+  font-size: 14px;
+  color: #078b43;
+  font-weight: bold;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #078b43;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+.pix {
+  background: #064e2b;
+}
+
+.apoiador {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.apoiador:last-child {
+  border: none;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚽</div>
+  <h1>Vaquinha da Bola</h1>
+  <p>Juntos pelo nosso sonho!</p>
+</header>
+
+<main class="container">
+
+  <section class="card hero">
+    <h2>🏆 Nosso objetivo</h2>
+    <p>
+      Estamos realizando uma arrecadação
+      para comprar uma bola nova para nosso time.
+      Toda contribuição voluntária é bem-vinda!
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>💚 Nossa meta</h2>
+
+    <div class="valor" id="valor">R$ 0,00</div>
+
+    <p class="meta">
+      Meta: <span id="meta"></span>
+    </p>
+
+    <div class="progress">
+      <div class="barra" id="barra"></div>
+    </div>
+
+    <p class="porcentagem" id="porcentagem">
+      0% alcançado
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>💚 Faça sua contribuição</h2>
+
+    <p>
+      Quer apoiar nosso projeto?
+      Entre em contato com o responsável
+      pela arrecadação para receber os dados
+      de contribuição.
+    </p>
+
+    <button class="pix" onclick="copiarPix()">
+      📋 Copiar chave Pix
+    </button>
+
+    <p id="mensagem" class="meta"
+       style="margin-top:15px">
+      A chave Pix será configurada pelo responsável.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>⭐ Apoiadores</h2>
+
+    <div id="lista"></div>
+  </section>
+
+</main>
+
+<footer>
+  ⚽ Vaquinha da Bola · 2026
+  <p style="margin-top:8px">
+    Transparência e união fazem a diferença!
+  </p>
+</footer>
+
+<script>
+
+// PERSONALIZE OS DADOS AQUI
+
+const META = 500;
+const ARRECADADO = 0;
+
+const CHAVE_PIX = "SUA_CHAVE_PIX_AQUI";
+
+const APOIADORES = [];
+
+// VALORES
+
+document.getElementById("meta").textContent =
+  META.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+
+document.getElementById("valor").textContent =
+  ARRECADADO.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+
+const porcentagem = Math.min(
+  100,
+  Math.round(ARRECADADO / META * 100)
+);
+
+document.getElementById("barra").style.width =
+  porcentagem + "%";
+
+document.getElementById("porcentagem").textContent =
+  porcentagem + "% da meta alcançada";
+
+// APOIADORES
+
+const lista = document.getElementById("lista");
+
+if (APOIADORES.length > 0) {
+  APOIADORES.forEach(nome => {
+    const item = document.createElement("div");
+    item.className = "apoiador";
+    item.textContent = "💚 " + nome;
+    lista.appendChild(item);
+  });
+} else {
+  lista.textContent = "Seja um dos primeiros apoiadores!";
+}
+
+// PIX
+
+async function copiarPix() {
+  const mensagem = document.getElementById("mensagem");
+
+  if (CHAVE_PIX === "SUA_CHAVE_PIX_AQUI") {
+    mensagem.textContent =
+      "A chave Pix ainda não foi configurada.";
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(CHAVE_PIX);
+    mensagem.textContent =
+      "✅ Chave Pix copiada com sucesso!";
+  } catch (erro) {
+    mensagem.textContent =
+      "Não foi possível copiar. Entre em contato com o responsável.";
+  }
+}
+
+</script>
+
+</body>
+</html>

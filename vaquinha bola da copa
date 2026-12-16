@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaquinha da Bola</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f1f5f2;
+color:#222;
+}
+
+header{
+background:#087b42;
+color:white;
+text-align:center;
+padding:30px 15px;
+}
+
+header h1{margin:0;font-size:30px}
+
+.container{
+max-width:450px;
+margin:25px auto;
+padding:15px;
+}
+
+.card{
+background:white;
+padding:24px;
+border-radius:18px;
+box-shadow:0 4px 15px #00000012;
+text-align:center;
+}
+
+.ball{font-size:75px}
+
+h2{color:#087b42}
+
+.valor{
+font-size:32px;
+font-weight:bold;
+margin:15px 0 5px;
+}
+
+.progress{
+height:15px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin:18px 0;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#12a65a;
+}
+
+button{
+background:#087b42;
+color:white;
+border:0;
+padding:16px;
+width:100%;
+border-radius:10px;
+font-size:17px;
+font-weight:bold;
+margin-top:15px;
+cursor:pointer;
+}
+
+.info{
+color:#666;
+font-size:14px;
+}
+
+.pix-area{
+margin-top:25px;
+padding:18px;
+background:#f1f8f3;
+border-radius:14px;
+}
+
+.pix-area img{
+width:210px;
+max-width:100%;
+margin:15px auto;
+display:block;
+}
+
+.pix-key{
+background:white;
+padding:12px;
+border-radius:8px;
+overflow-wrap:anywhere;
+font-size:14px;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#777;
+font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>⚽ VAQUINHA DA BOLA</h1>
+<p>Juntos podemos conseguir!</p>
+</header>
+
+<div class="container">
+<div class="card">
+
+<div class="ball">⚽</div>
+
+<h2>Ajude nossa vaquinha!</h2>
+
+<p>Estamos arrecadando dinheiro para comprar nossa bola de futebol. Toda ajuda é bem-vinda!</p>
+
+<div class="valor">R$ 0,00</div>
+<p class="info">Arrecadados de uma meta de R$ 500,00</p>
+
+<div class="progress">
+<div class="bar"></div>
+</div>
+
+<p>0% da meta alcançada</p>
+
+<button onclick="mostrarPix()">
+QUERO CONTRIBUIR ❤️
+</button>
+
+<div class="pix-area" id="pixArea" style="display:none">
+
+<h2>Contribua pelo Pix! 💚</h2>
+
+<p>Escaneie o QR Code abaixo:</p>
+
+<img src="qrcode-pix.png" alt="QR Code Pix">
+
+<p class="info">Ou copie nossa chave Pix:</p>
+
+<div class="pix-key" id="chavePix">
+SUA_CHAVE_PIX_AQUI
+</div>
+
+<button onclick="copiarPix()">
+📋 COPIAR CHAVE PIX
+</button>
+
+<p id="mensagem" class="info"></p>
+
+</div>
+
+<p class="info">Obrigado por apoiar nossa vaquinha!</p>
+
+</div>
+</div>
+
+<footer>
+Vaquinha da Bola • 2026
+</footer>
+
+<script>
+
+// Substitua pelo texto da chave Pix da conta autorizada.
+const chavePix = "SUA_CHAVE_PIX_AQUI";
+
+function mostrarPix(){
+document.getElementById("pixArea").style.display = "block";
+}
+
+async function copiarPix(){
+try{
+await navigator.clipboard.writeText(chavePix);
+document.getElementById("mensagem").textContent =
+"✅ Chave Pix copiada! Agora é só colar no aplicativo do banco.";
+}catch(e){
+document.getElementById("mensagem").textContent =
+"Não foi possível copiar automaticamente. Selecione e copie a chave acima.";
+}
+}
+
+</script>
+
+</body>
+</html>
